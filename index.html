@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 .main{min-width:0}
 .topbar{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
 .search{flex:1;max-width:420px;position:relative}
-.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
+.search input[type=text]{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
 .search .mag{position:absolute;left:11px;top:9px;color:var(--muted)}
 .spacer{flex:1}
 .iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 11px}
@@ -67,6 +67,7 @@ tbody tr:hover{background:var(--panel2)}
 .badge.pending{background:rgba(247,144,9,.12);color:var(--warn);border-color:rgba(247,144,9,.25)}
 .badge.failed{background:rgba(240,68,56,.12);color:var(--bad);border-color:rgba(240,68,56,.25)}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar select{width:auto}
 .toolbar input,.toolbar select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)}
 .btn{border:0;border-radius:9px;padding:10px 15px;font-weight:650;background:var(--brand);color:#fff}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
