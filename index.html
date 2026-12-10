@@ -137,7 +137,7 @@ textarea{min-height:96px;resize:vertical}
     <div class="topbar">
       <div class="search">
         <span class="mag">⌕</span>
-        <input id="globalSearch" type="text" placeholder="Search orders, customers..." aria-label="Search">
+        <input id="globalSearch" type="text" placeholder="Search orders (Enter)" aria-label="Search orders">
       </div>
       <div class="spacer"></div>
       <button class="iconbtn" id="themeBtn" title="Switch theme">◐</button>
@@ -649,10 +649,16 @@ $("#themeBtn").addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme !== "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 });
-$("#globalSearch").addEventListener("keydown", (e) => {
+const gs = $("#globalSearch");
+function pushGlobalSearch() {
+  tableState.q = gs.value;
+  tableState.page = 1;
+  if (location.hash === "#orders") render("orders");
+}
+gs.addEventListener("input", pushGlobalSearch);
+gs.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
-    tableState.q = e.target.value;
-    tableState.page = 1;
+    pushGlobalSearch();
     go("orders");
   }
 });
